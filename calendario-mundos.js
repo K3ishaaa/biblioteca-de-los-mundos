@@ -1,5 +1,5 @@
 /* Introduce aquí la clave de navegador restringida a Google Calendar API y al dominio GitHub Pages. */
-const CALENDAR_API_KEY = "";
+const CALENDAR_API_KEY = "Jesus_2711";
 (()=>{
 const d=document.getElementById("worldCalendarDialog");if(!d)return;
 const f=d.querySelector("iframe");const id=new URL(f.dataset.src).searchParams.get("src");const group=d.dataset.group;
