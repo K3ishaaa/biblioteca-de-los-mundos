@@ -24,6 +24,46 @@
 .arch-label{min-height:110px;display:flex;flex-direction:column;justify-content:center}
 .gallery-nav{justify-content:center;flex-wrap:wrap;gap:clamp(12px,4vw,48px)}
 @media(max-width:720px){.arch-label{min-height:62px}.gallery-nav{padding-bottom:18px}}
+
+/* Immersive rooms: one photographic scene, three actual clickable artifacts. */
+.gallery-top{margin-bottom:9px}
+.room-instructions{text-align:center;color:#e5d7e6;margin:0 auto 15px;font-size:clamp(13px,1.8vw,16px)}
+.room-scene{position:relative;isolation:isolate;width:min(100%,1100px);aspect-ratio:16/9;margin:0 auto 14px;overflow:hidden;border:1px solid #b38956;border-radius:16px;background:#25182b;box-shadow:0 20px 60px #08050bb0}
+.room-scene img{width:100%;height:100%;object-fit:contain;display:block}
+.room-scene.room-enter{animation:room-appear .6s cubic-bezier(.15,.7,.25,1) both}
+@keyframes room-appear{from{opacity:.15;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.room-scene::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 35px #0e08165c}
+.hotspot{position:absolute;z-index:2;top:17%;bottom:12%;width:26%;padding:0;border:0;border-radius:13px;background:transparent;color:#fff4db;cursor:pointer;isolation:isolate;line-height:1.2}
+.hotspot:nth-of-type(1){left:8%}.hotspot:nth-of-type(2){left:37%}.hotspot:nth-of-type(3){left:66%}
+.hotspot:focus-visible{outline:2px solid #fff3bd;outline-offset:-1px}
+.hotspot .target{position:absolute;left:50%;top:52%;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(24px,3.8vw,48px);aspect-ratio:1;border:2px solid #fff1bd;border-radius:50%;background:#24172bcc;box-shadow:0 0 8px #fff6cf,0 0 28px #ffca67a0;font-size:clamp(13px,2vw,24px);color:#fff3bf;transition:box-shadow .3s,transform .3s}
+.hotspot .target:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #ffe4a8a0;animation:mark-pulse 2.8s ease-out infinite}
+.hotspot:nth-of-type(2) .target:before{animation-delay:.45s}.hotspot:nth-of-type(3) .target:before{animation-delay:.9s}
+@keyframes mark-pulse{0%,100%{opacity:.35;transform:scale(.95)}55%{opacity:1;transform:scale(1.18)}}
+.hotspot:hover .target,.hotspot:focus-visible .target{transform:translate(-50%,-50%) scale(1.13);background:#4b2d62;box-shadow:0 0 18px #ffedc1,0 0 40px #ffcf6fbd}
+.hotspot .artifact-label{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:center;align-items:center;width:min(100%,245px);min-height:72px;padding:8px 10px;border:1px solid #d5ab72;border-radius:7px;background:linear-gradient(135deg,#211729f0,#422c3df2);box-shadow:0 7px 20px #140b17ae;text-align:center;transition:background .2s,border-color .2s}
+.hotspot .artifact-label small{font-size:clamp(10px,1.25vw,13px);color:#ffd9a1;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.hotspot .artifact-label strong{font:normal clamp(13px,1.8vw,19px)/1.16 Georgia,serif;color:#fff1d7;margin-top:3px}
+.hotspot:hover .artifact-label,.hotspot:focus-visible .artifact-label{background:#533667;border-color:#fff1be}
+.room-heading{min-width:190px}
+.object-list-mobile{display:none}
+.object-dialog{position:fixed;max-width:min(600px,calc(100% - 28px));width:100%;max-height:calc(100dvh - 42px);margin:auto;padding:0;border:1px solid #d5b17b;border-radius:16px;color:#f7ecdb;background:linear-gradient(140deg,#32213d,#21172c);box-shadow:0 22px 75px #08050ccf;overflow:auto}
+.object-dialog::backdrop{background:#110a19bd;backdrop-filter:blur(3px)}
+.object-inner{padding:clamp(22px,4vw,36px);position:relative}
+.object-close{position:absolute;right:13px;top:13px;width:40px;height:40px;border-radius:50%;border:1px solid #b38d66;background:#453150;color:#fff2d6;font:26px/1 Georgia,serif;display:grid;place-items:center}
+.object-close:hover{background:#6c4a7b}
+.object-dialog h3{font-size:clamp(30px,5vw,46px);margin:7px 35px 12px 0;color:#ffebc9}
+.object-dialog .kind{font-weight:700;font-size:12px;color:#eec58a;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.object-dialog .artifact-name{color:#d8b98d;font-size:14px;margin:0 0 8px}
+.object-dialog .description{line-height:1.6;color:#e0d1e6;margin-bottom:14px}
+.object-dialog h4{font-size:15px;margin:12px 0 7px;color:#f4d8aa}
+.object-dialog .topics{font-size:15px}
+.object-dialog .actions{margin-top:16px}
+.object-dialog .return-room{margin-top:18px}
+.object-dialog .status-note{margin-top:13px}
+@media(max-width:720px){.room-scene{border-radius:11px}.hotspot .target:before{inset:-4px}.hotspot .artifact-label{min-height:42px;padding:5px 3px;bottom:2%}.hotspot .artifact-label strong{font-size:clamp(10px,2.4vw,15px)}.hotspot .artifact-label small{font-size:clamp(8px,2vw,11px);letter-spacing:0}.room-instructions{margin-bottom:10px}.room-heading{text-align:left;min-width:0}}
+@media(max-width:470px){.hotspot{top:12%;bottom:9%;width:28%}.hotspot:nth-of-type(1){left:7%}.hotspot:nth-of-type(2){left:36%}.hotspot:nth-of-type(3){left:65%}.hotspot .target{width:29px;top:55%}.hotspot .artifact-label{min-height:26px;border-radius:5px;padding:3px 4px;bottom:0}.hotspot .artifact-label strong{display:none}.hotspot .artifact-label small{font-size:10px}.object-list-mobile{display:grid;gap:6px;margin:6px auto 15px}.object-list-mobile button{border:1px solid #8a7358;background:#2c2035;color:#ffefd6;font:inherit;font-size:14px;line-height:1.35;text-align:left;border-radius:6px;padding:9px 10px}.object-list-mobile button:hover{background:#49345a}}
+@media(prefers-reduced-motion:reduce){.room-scene.room-enter,.hotspot .target:before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -31,22 +71,28 @@
 <header class="top"><div class="top-inner"><a class="brand" href="index.html"><b aria-hidden="true">✦</b> La Biblioteca de los Mundos</a><nav class="nav" aria-label="Navegación principal"><a href="curso-2-mapa.html">Versión actual</a><a href="index.html">Volver al vestíbulo</a><a href="Ariadna_Biblioteca_v5.html">Consultar a Ariadna</a></nav></div></header>
 <main id="main" class="shell">
 <section id="central" aria-label="Sala central de Casa Veridia">
-<div class="intro"><p class="course">Lengua Castellana y Literatura · 2.º ESO</p><h1>Casa Veridia</h1><p>Tres galerías, nueve destinos. Elige un arco para comenzar tu recorrido.</p></div>
+<div class="intro"><p class="course">Lengua Castellana y Literatura · 2.º ESO</p><h1>Casa Veridia</h1><p>Tres galerías, nueve destinos. Elige un arco y descubre los objetos que guarda cada sala.</p></div>
 <div class="hall" aria-label="Tres entradas de la biblioteca"><img src="assets/veridia-salon.webp" width="1450" height="816" alt="Sala de biblioteca de piedra y madera, con tres arcos iluminados en oro, violeta y azul">
 <button class="arch" type="button" data-gallery="0" aria-label="Entrar en la Galería del lenguaje, primera galería"><span class="arch-label"><small>Primera galería</small><strong>Galería del lenguaje</strong><span>Entrar →</span></span></button>
 <button class="arch" type="button" data-gallery="1" aria-label="Entrar en la Galería de las historias, segunda galería"><span class="arch-label"><small>Segunda galería</small><strong>Galería de las historias</strong><span>Entrar →</span></span></button>
 <button class="arch" type="button" data-gallery="2" aria-label="Entrar en la Galería de las voces, tercera galería"><span class="arch-label"><small>Tercera galería</small><strong>Galería de las voces</strong><span>Entrar →</span></span></button></div>
-<div class="guide"><img src="assets/ariadna-original.png" alt=""><p><strong>Ariadna:</strong> Sigue los caminos de la biblioteca. Puedes explorar cada destino o volver a la sala central cuando lo necesites.</p></div>
+<div class="guide"><img src="assets/ariadna-original.png" alt=""><p><strong>Ariadna:</strong> Cada objeto guarda una historia o un desafío. Entra en una galería y pulsa sobre los objetos para descubrirlos.</p></div>
 </section>
 <section id="gallery" class="gallery" hidden aria-label="Galería">
-<div class="gallery-top"><button class="back-btn" id="back-hall" type="button">← Sala central</button><div class="gallery-title"><small id="trimester"></small><h2 id="gallery-name" tabindex="-1"></h2></div><a class="mini-btn" href="curso-2.html#situaciones">Índice general</a></div>
-<ol id="route" class="route" aria-label="Recorrido de la galería"></ol>
-<article class="station" id="station" aria-live="polite">
-<div class="station-art"><img id="portal-img" src="assets/portal-1.webp" alt=""></div>
-<div class="station-info"><p id="kind" class="kind"></p><h3 id="station-name" tabindex="-1"></h3><p id="description"></p><div id="contents"></div><div class="actions" id="actions"></div></div>
-</article>
-<div class="gallery-nav"><button id="prev" class="nav-btn" type="button">← Anterior</button><span id="position"></span><button id="next" class="nav-btn" type="button">Siguiente →</button></div>
+<div class="gallery-top"><button class="back-btn" id="back-hall" type="button">← Sala central</button><div class="gallery-title room-heading"><small id="trimester"></small><h2 id="gallery-name" tabindex="-1"></h2></div><a class="mini-btn" href="curso-2.html#situaciones">Índice general</a></div>
+<p class="room-instructions">Pulsa sobre uno de los tres objetos iluminados para descubrir lo que guarda.</p>
+<div class="room-scene" id="room-scene"><img id="room-image" src="assets/veridia-galeria-lenguaje.webp" width="1450" height="816" alt="" decoding="async">
+<button class="hotspot" type="button" data-object="0"><span class="target" aria-hidden="true">✦</span><span class="artifact-label"><small></small><strong></strong></span></button>
+<button class="hotspot" type="button" data-object="1"><span class="target" aria-hidden="true">✦</span><span class="artifact-label"><small></small><strong></strong></span></button>
+<button class="hotspot" type="button" data-object="2"><span class="target" aria-hidden="true">✦</span><span class="artifact-label"><small></small><strong></strong></span></button>
+</div>
+<div class="object-list-mobile" id="mobile-objects" aria-label="Objetos de esta galería"></div>
 </section>
+<dialog id="object-dialog" class="object-dialog" aria-labelledby="station-name" aria-describedby="description"><div class="object-inner">
+<button class="object-close" id="close-object" type="button" aria-label="Cerrar y volver a la galería">×</button>
+<p id="kind" class="kind"></p><h3 id="station-name"></h3><p id="artifact-name" class="artifact-name"></p><p id="description" class="description"></p><div id="contents"></div><div class="actions" id="actions"></div>
+<button class="back-btn return-room" id="return-room" type="button">← Volver a la galería</button>
+</div></dialog>
 <section class="access" aria-label="Otros espacios de Veridia"><h2>Otros rincones de Veridia</h2><nav><a href="libreta-2.html">Mi historia, mis palabras</a><a href="creadores-2.html">El universo de los creadores</a><a href="sendero-palabras.html">El sendero de las palabras 🔒</a><a href="curso-2.html#recursos">Recursos</a><a href="curso-2.html#retos">Retos</a></nav></section>
 </main><footer class="footer">Casa Veridia · La Biblioteca de los Mundos</footer>
 <script>
@@ -63,32 +109,75 @@ const worlds = [
 {kind:'Proyecto de lectura 3',title:'La Puerta Infinita',description:'El último portal de nuestro viaje literario.',topics:[],pending:true}
 ];
 const galleries=[
-{title:'Galería del lenguaje',term:'Primera galería'},
-{title:'Galería de las historias',term:'Segunda galería'},
-{title:'Galería de las voces',term:'Tercera galería'}
+{title:'Galería del lenguaje',term:'Primera galería',image:'assets/veridia-galeria-lenguaje.webp',alt:'Sala con un tintero y una pluma, una lira dorada y un árbol creciendo de un libro',objects:['La pluma y el tintero','La lira dorada','El árbol del libro']},
+{title:'Galería de las historias',term:'Segunda galería',image:'assets/veridia-galeria-historias.webp',alt:'Sala con una balanza de latón, un yunque con una pluma dorada y un manuscrito antiguo',objects:['La balanza','El yunque y la pluma','El manuscrito antiguo']},
+{title:'Galería de las voces',term:'Tercera galería',image:'assets/veridia-galeria-voces.webp',alt:'Sala con un espejo antiguo, máscaras teatrales y una puerta en miniatura con una llave',objects:['El espejo','Las máscaras teatrales','La puerta y la llave']}
 ];
 const $=id=>document.getElementById(id);
-let g=0,s=0;
+const dialog=$('object-dialog');
+const markers=Array.from(document.querySelectorAll('[data-object]'));
+let g=0,selected=-1,rendered=-1;
 function el(tag,txt){const node=document.createElement(tag);node.textContent=txt;return node;}
-function render(index,step,focus=false){
-g=index;s=step;const current=galleries[g],world=worlds[g*3+s];
-$('central').hidden=true;$('gallery').hidden=false;
-$('trimester').textContent=current.term;$('gallery-name').textContent=current.title;
-$('route').replaceChildren();for(let i=0;i<3;i++){const w=worlds[g*3+i],li=el('li',''),btn=el('button','');btn.type='button';btn.setAttribute('aria-label',w.kind+': '+w.title);if(i===s)btn.setAttribute('aria-current','step');const disc=el('span',String(i+1));disc.className='disc';btn.append(disc,el('span',w.kind),el('span',w.title));btn.addEventListener('click',()=>go(g,i));li.append(btn);$('route').append(li);}
-$('portal-img').src='assets/portal-'+(g*3+s+1)+'.webp';$('portal-img').alt='Ilustración de '+world.title;
-$('kind').textContent=world.kind;$('station-name').textContent=world.title;$('description').textContent=world.description;
-$('contents').replaceChildren();if(world.topics.length){$('contents').append(el('h4','Contenidos del destino'));const list=el('ul','');list.className='topics';world.topics.forEach(t=>list.append(el('li',t)));$('contents').append(list);}
-if(world.pending){const p=el('p','Materiales aún no publicados en el índice de la biblioteca.');p.className='status-note';$('contents').append(p);}
-$('actions').replaceChildren();(world.links||[]).forEach(([name,href],i)=>{const a=el('a',name);a.href=href;a.className='action'+(i?' secondary':'');$('actions').append(a);});
-$('prev').disabled=s===0;$('next').textContent=s===2?'Volver a la sala central →':'Siguiente →';$('position').textContent='Destino '+(s+1)+' de 3';
-if(focus){$('station-name').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+function openRoom(index,focus=false){
+const switched=rendered!==index;
+g=index;const room=galleries[g];$('central').hidden=true;$('gallery').hidden=false;
+if(switched){
+rendered=index;
+$('trimester').textContent=room.term;$('gallery-name').textContent=room.title;
+$('room-image').src=room.image;$('room-image').alt=room.alt;
+$('mobile-objects').replaceChildren();
+markers.forEach((btn,i)=>{
+const w=worlds[g*3+i];const label=room.objects[i]+': '+w.kind+' · '+w.title;
+btn.setAttribute('aria-label',label);
+btn.title=label;
+btn.querySelector('small').textContent=w.kind;
+btn.querySelector('strong').textContent=w.title;
+const mobile=el('button',w.kind+' · '+w.title);mobile.type='button';mobile.addEventListener('click',()=>goObject(g,i));$('mobile-objects').append(mobile);
+});
+$('room-scene').classList.remove('room-enter');
+void $('room-scene').offsetWidth;
+$('room-scene').classList.add('room-enter');
 }
-function hall(focus=false){$('central').hidden=false;$('gallery').hidden=true;if(focus){document.querySelector('[data-gallery="'+g+'"]').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}}
-function readHash(focus=false){const m=location.hash.match(/^#galeria-([1-3])-([1-3])$/);if(m)render(Number(m[1])-1,Number(m[2])-1,focus);else hall(focus);}
-function go(i,j){const h='#galeria-'+(i+1)+'-'+(j+1);if(location.hash===h)render(i,j,true);else location.hash=h;}
-function goHall(){if(location.hash)location.hash='sala';else hall(true);}
-document.querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.gallery),0)));
-$('back-hall').addEventListener('click',goHall);$('prev').addEventListener('click',()=>{if(s>0)go(g,s-1);});$('next').addEventListener('click',()=>{if(s<2)go(g,s+1);else goHall()});
+if(focus){$('gallery-name').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+}
+function openObject(step,focus=true){
+selected=step;const w=worlds[g*3+selected];const artifact=galleries[g].objects[selected];
+$('kind').textContent=w.kind;$('station-name').textContent=w.title;$('artifact-name').textContent=artifact;$('description').textContent=w.description;
+$('contents').replaceChildren();if(w.topics.length){$('contents').append(el('h4','Contenidos del destino'));const list=el('ul','');list.className='topics';w.topics.forEach(t=>list.append(el('li',t)));$('contents').append(list);}
+if(w.pending){const p=el('p','Materiales aún no publicados en el índice de la biblioteca.');p.className='status-note';$('contents').append(p);}
+$('actions').replaceChildren();(w.links||[]).forEach(([name,href],i)=>{const a=el('a',name);a.href=href;a.className='action'+(i?' secondary':'');$('actions').append(a);});
+if(!dialog.open)dialog.showModal();
+if(focus)$('close-object').focus({preventScroll:true});
+}
+function hideObject(focus=false){
+const old=selected;selected=-1;if(dialog.open)dialog.close();
+if(focus&&old>=0)markers[old].focus({preventScroll:true});
+}
+function closeObject(){
+hideObject(true);
+history.replaceState(null,'','#galeria-'+(g+1));
+}
+function hall(focus=false){
+hideObject(false);$('central').hidden=false;$('gallery').hidden=true;rendered=-1;
+if(focus){document.querySelector('[data-gallery="'+g+'"]').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
+}
+function readHash(focus=false){
+const m=location.hash.match(/^#galeria-([1-3])(?:-([1-3]))?$/);
+if(!m){hall(focus);return;}
+const index=Number(m[1])-1;const changed=rendered!==index;
+openRoom(index,focus&&changed);
+if(m[2])openObject(Number(m[2])-1,true);else hideObject(focus&&!changed);
+}
+function setHash(h){if(location.hash===h)readHash(true);else location.hash=h;}
+function goRoom(i){setHash('#galeria-'+(i+1));}
+function goObject(i,j){setHash('#galeria-'+(i+1)+'-'+(j+1));}
+document.querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>goRoom(Number(b.dataset.gallery))));
+markers.forEach(b=>b.addEventListener('click',()=>goObject(g,Number(b.dataset.object))));
+$('back-hall').addEventListener('click',()=>setHash('#sala'));
+$('close-object').addEventListener('click',closeObject);
+$('return-room').addEventListener('click',closeObject);
+dialog.addEventListener('cancel',e=>{e.preventDefault();closeObject();});
+dialog.addEventListener('click',e=>{if(e.target===dialog)closeObject();});
 window.addEventListener('hashchange',()=>readHash(true));readHash();
 </script>
 <script defer src="ariadna-widget.js?v=1"></script>
